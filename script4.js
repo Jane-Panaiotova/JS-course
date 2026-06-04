@@ -27,13 +27,13 @@
 // Список послуг:
 var services = {
     "стрижка": "60 грн",
-    "гоління": "80 грн",
-    "Миття голови": "100 грн"
+    "гоління": "80.50 грн",
+    "Миття голови": "100.20 грн"
 };
 
 // Нові послуги:
 services['Розбити скло'] = "200 грн";
-services['Клінінг'] = "400 грн";
+services['Клінінг'] = "400.50 грн";
 
 // Функція для загальної суми:
 services.price = function() {
@@ -41,7 +41,7 @@ services.price = function() {
     
     for (var key in services) {
         var value = services[key];
-        var priceNumber = parseInt(value);
+        var priceNumber = parseFloat(value);
         
         // Перевіряємо чи це число (не функція)
         if (isNaN(priceNumber) == false) {
@@ -49,16 +49,16 @@ services.price = function() {
         }
     }
     
-    return total + " грн";
+    return total.toFixed(2) + " грн";
 };
 
 // Функція для мінімальної ціни:
 services.minPrice = function() {
-    var minPrice = 999999;
+    var minPrice = Infinity;
     
     for (var key in services) {
         var value = services[key];
-        var priceNumber = parseInt(value);
+        var priceNumber = parseFloat(value);
         
         if (isNaN(priceNumber) == false) {
             if (priceNumber < minPrice) {
@@ -67,16 +67,16 @@ services.minPrice = function() {
         }
     }
     
-    return minPrice + " грн";
+    return minPrice.toFixed(2) + " грн";
 };
 
 // Функція для максимальної ціни:
 services.maxPrice = function() {
-    var maxPrice = 0;
+    var maxPrice = -Infinity;
     
     for (var key in services) {
         var value = services[key];
-        var priceNumber = parseInt(value);
+        var priceNumber = parseFloat(value);
         
         if (isNaN(priceNumber) == false) {
             if (priceNumber > maxPrice) {
@@ -85,7 +85,7 @@ services.maxPrice = function() {
         }
     }
     
-    return maxPrice + " грн";
+    return maxPrice.toFixed(2) + " грн";
 };
 
 // Результати:
